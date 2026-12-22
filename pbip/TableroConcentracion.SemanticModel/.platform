@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TableroConcentracion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d426a141-7c6b-423b-93f3-cc559fbc9173"
+  }
+}

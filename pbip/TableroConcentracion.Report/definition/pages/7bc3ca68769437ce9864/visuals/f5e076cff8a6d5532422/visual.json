@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "f5e076cff8a6d5532422",
+  "position": {
+    "x": 960,
+    "y": 224,
+    "z": 0,
+    "width": 296,
+    "height": 480,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lo que muestran los datos",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt",
+                      "color": "#14563F",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En 2019, si China dejaba de comprar se perdía el 59% del valor. En 2025, si se va Estados Unidos, el 34%.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "El tamaño de un comprador importa menos que lo que pasa si se va.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#1E2A26",
+                      "fontFamily": "Roboto"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

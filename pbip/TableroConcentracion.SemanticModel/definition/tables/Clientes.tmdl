@@ -1,0 +1,58 @@
+table Clientes
+	lineageTag: 6537c2fb-cc00-4c04-bad1-d329b62c20fb
+
+	column 'Ranking'
+		dataType: int64
+		lineageTag: 55514e18-3986-4a55-8ac1-5ec620c4fea7
+		summarizeBy: none
+		sourceColumn: Ranking
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CodCliente'
+		dataType: string
+		lineageTag: db5eb1f4-d9a7-471b-b1a0-ffe7ef4ce6b7
+		summarizeBy: none
+		sourceColumn: CodCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'VentasBrutas'
+		dataType: double
+		formatString: £#,0
+		lineageTag: 1293c419-64dc-4b0a-8b02-9350bae3dbf3
+		summarizeBy: none
+		sourceColumn: VentasBrutas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PctClientes'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2f2d1df3-268a-4514-b617-4e281f7354b2
+		summarizeBy: none
+		sourceColumn: PctClientes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PctVentasAcum'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8d5f3579-6eea-4734-8160-68767017056d
+		summarizeBy: none
+		sourceColumn: PctVentasAcum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "clientes_comercio.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Ranking", Int64.Type}, {"CodCliente", type text}, {"VentasBrutas", type number}, {"PctClientes", type number}, {"PctVentasAcum", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

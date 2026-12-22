@@ -1,0 +1,50 @@
+table Destinos
+	lineageTag: 6c025bc0-36c9-491d-906f-981f089b9eb7
+
+	column 'Anio'
+		dataType: int64
+		formatString: 0
+		lineageTag: 00e813e5-f0c6-406a-b341-e8df171348d7
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Destino'
+		dataType: string
+		lineageTag: 61c91cc3-d8a7-435b-8a18-32a9343f87c8
+		summarizeBy: none
+		sourceColumn: Destino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Toneladas'
+		dataType: double
+		formatString: #,0
+		lineageTag: 32cc783e-8fa8-4224-81eb-d8c59f82552e
+		summarizeBy: none
+		sourceColumn: Toneladas
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MilesUSD'
+		dataType: double
+		formatString: #,0
+		lineageTag: 63d3f57a-f86d-47b2-a869-a7f7e2655cb5
+		summarizeBy: none
+		sourceColumn: MilesUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Destinos = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(CarpetaDatos & "destinos_anual.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"Anio", Int64.Type}, {"Destino", type text}, {"Toneladas", type number}, {"MilesUSD", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

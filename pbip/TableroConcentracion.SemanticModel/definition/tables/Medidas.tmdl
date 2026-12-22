@@ -1,0 +1,148 @@
+table Medidas
+	lineageTag: e3f38ddb-a733-44fb-a60a-7d3f038c7e47
+
+	/// Año del segmentador; sin elegir, el último (2025).
+	measure 'Año elegido' = IF ( HASONEVALUE ( Destinos[Anio] ), VALUES ( Destinos[Anio] ), CALCULATE ( MAX ( Destinos[Anio] ), REMOVEFILTERS ( Destinos ) ) )
+		formatString: 0
+		displayFolder: Carne
+		lineageTag: e184ba9a-1ff4-4b88-bc42-6838b3dd0f67
+
+	/// Carne bovina exportada, millones de USD FOB.
+	measure 'Valor (M USD)' = DIVIDE ( SUM ( Destinos[MilesUSD] ), 1000 )
+		formatString: #,0.0
+		displayFolder: Carne
+		lineageTag: 8659f26c-02ba-4d63-81a7-14230486bef8
+
+	/// Parte del valor del año que paga el destino.
+	measure 'Participación %' = DIVIDE ( [Valor (M USD)], CALCULATE ( [Valor (M USD)], REMOVEFILTERS ( Destinos[Destino] ) ) )
+		formatString: 0.0%
+		displayFolder: Carne
+		lineageTag: 7cc2bd8c-ab3f-4228-9a47-0d07560c49e3
+
+	/// Herfindahl-Hirschman: suma de los cuadrados de las participaciones. 10.000 = un solo comprador.
+	measure 'Índice de concentración' = SUMX ( VALUES ( Destinos[Destino] ), ( [Participación %] * 100 ) ^ 2 )
+		formatString: #,0
+		displayFolder: Carne
+		lineageTag: 961f4803-77fc-4d69-8a9b-ceafcae741d7
+
+	measure 'Mayor comprador %' = MAXX ( VALUES ( Destinos[Destino] ), [Participación %] )
+		formatString: 0.0%
+		displayFolder: Carne
+		lineageTag: 3608f8aa-04d9-457d-8a0a-0adbe559188b
+
+	measure 'Dos mayores %' = SUMX ( TOPN ( 2, VALUES ( Destinos[Destino] ), [Valor (M USD)] ), [Participación %] )
+		formatString: 0.0%
+		displayFolder: Carne
+		lineageTag: 042d8bfb-313a-483b-a685-a1a55f0142e5
+
+	measure 'China %' = CALCULATE ( [Participación %], Destinos[Destino] = "China" )
+		formatString: 0.0%
+		displayFolder: Carne
+		lineageTag: 7c37f2ad-4dbd-47c7-b699-530d1f4a8edc
+
+	measure 'Estados Unidos %' = CALCULATE ( [Participación %], Destinos[Destino] = "Estados Unidos" )
+		formatString: 0.0%
+		displayFolder: Carne
+		lineageTag: a1eb07bd-0d31-42c6-9637-9fbfb4824fc5
+
+	measure 'Mayor comprador (nombre)' =
+			VAR A = [Año elegido]
+			VAR T = CALCULATETABLE ( VALUES ( Destinos[Destino] ), REMOVEFILTERS ( Destinos ), Destinos[Anio] = A )
+			RETURN
+			    MAXX ( TOPN ( 1, T, CALCULATE ( [Valor (M USD)], REMOVEFILTERS ( Destinos ), Destinos[Anio] = A ) ), Destinos[Destino] )
+		displayFolder: Año elegido
+		lineageTag: 88d432af-abd0-4305-b2c0-a153c5d4bb19
+
+	/// Parte del valor del año que se perdería si el mayor comprador dejara de comprar.
+	measure 'Se pierde si se va el mayor %' =
+			VAR A = [Año elegido]
+			RETURN
+			    CALCULATE ( [Mayor comprador %], REMOVEFILTERS ( Destinos ), Destinos[Anio] = A )
+		formatString: 0.0%
+		displayFolder: Año elegido
+		lineageTag: 8fa52cb2-fbab-4e3d-97e5-14f287efb9c2
+
+	measure 'Dos mayores, año %' =
+			VAR A = [Año elegido]
+			RETURN
+			    CALCULATE ( [Dos mayores %], REMOVEFILTERS ( Destinos ), Destinos[Anio] = A )
+		formatString: 0.0%
+		displayFolder: Año elegido
+		lineageTag: 620eacdc-187e-4142-ba20-198c22efab8f
+
+	measure 'Índice, año' =
+			VAR A = [Año elegido]
+			RETURN
+			    CALCULATE ( [Índice de concentración], REMOVEFILTERS ( Destinos ), Destinos[Anio] = A )
+		formatString: #,0
+		displayFolder: Año elegido
+		lineageTag: aef78ec1-204d-49a6-a344-6105403f4b2e
+
+	measure 'Participación, año %' =
+			VAR A = [Año elegido]
+			RETURN
+			    CALCULATE ( [Participación %], Destinos[Anio] = A )
+		formatString: 0.0%
+		displayFolder: Año elegido
+		lineageTag: 0a769e8b-7fcb-4eec-9cdb-bc9952ec5bbb
+
+	measure 'Valor, año (M USD)' =
+			VAR A = [Año elegido]
+			RETURN
+			    CALCULATE ( [Valor (M USD)], Destinos[Anio] = A )
+		formatString: #,0.0
+		displayFolder: Año elegido
+		lineageTag: 86465681-bea0-4654-b112-86e1eb32fb97
+
+	measure 'Ventas clientes' = SUM ( Clientes[VentasBrutas] )
+		formatString: £#,0
+		displayFolder: Comercio
+		lineageTag: 20272ade-6b4f-4734-9403-84d075a267f2
+
+	measure '% ventas del 20% que más compra' = DIVIDE ( CALCULATE ( [Ventas clientes], Clientes[PctClientes] <= 20 ), CALCULATE ( [Ventas clientes], REMOVEFILTERS ( Clientes ) ) )
+		formatString: 0.0%
+		displayFolder: Comercio
+		lineageTag: d3616664-7611-4506-a8e2-e292d60ae9d5
+
+	measure '% ventas del mayor cliente' = DIVIDE ( CALCULATE ( [Ventas clientes], Clientes[Ranking] = 1 ), CALCULATE ( [Ventas clientes], REMOVEFILTERS ( Clientes ) ) )
+		formatString: 0.0%
+		displayFolder: Comercio
+		lineageTag: 630f4f0f-9437-4e36-a7cc-ac8718e9d8c1
+
+	measure '% ventas de los 10 mayores' = DIVIDE ( CALCULATE ( [Ventas clientes], Clientes[Ranking] <= 10 ), CALCULATE ( [Ventas clientes], REMOVEFILTERS ( Clientes ) ) )
+		formatString: 0.0%
+		displayFolder: Comercio
+		lineageTag: 6c626649-e732-4940-8c59-be86b623b5ef
+
+	measure 'Índice de concentración clientes' =
+			VAR T = CALCULATE ( [Ventas clientes], REMOVEFILTERS ( Clientes ) )
+			RETURN
+			    SUMX ( Clientes, ( DIVIDE ( Clientes[VentasBrutas], T ) * 100 ) ^ 2 )
+		formatString: #,0.0
+		displayFolder: Comercio
+		lineageTag: 0b5a26dd-727b-4ca7-97ec-093d3d1f0cab
+
+	/// Curva de Pareto: ventas acumuladas desde el cliente que más compra.
+	measure '% ventas acumulado' = MAX ( Clientes[PctVentasAcum] )
+		formatString: 0.0
+		displayFolder: Comercio
+		lineageTag: c8ab0732-086b-4ad6-9421-4289c38ae297
+
+	measure 'Fuentes (texto)' = "INAC (carne bovina por destino) y UCI Online Retail II"
+		displayFolder: Textos
+		lineageTag: 0418581c-b4df-4a02-9657-afda055773b2
+
+	column 'Columna'
+		dataType: int64
+		isHidden
+		lineageTag: 6998f678-94b2-4e1c-a0de-f0a7cd579a09
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW ( "x", 0 )
+

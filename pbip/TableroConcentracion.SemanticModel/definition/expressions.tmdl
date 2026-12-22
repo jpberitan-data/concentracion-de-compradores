@@ -1,0 +1,7 @@
+expression CarpetaDatos = "C:\TableroConcentracion\datos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: aed6149a-2bb2-4067-a1c9-56d965efcfdb
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Text
+
