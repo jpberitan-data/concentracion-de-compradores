@@ -13,6 +13,7 @@ p.m('Año elegido', 'Carne', '0', 'IF ( HASONEVALUE ( Destinos[Anio] ), VALUES (
 p.m('Valor (M USD)', 'Carne', '#,0.0', 'DIVIDE ( SUM ( Destinos[MilesUSD] ), 1000 )', 'Carne bovina exportada, millones de USD FOB.')
 p.m('Participación %', 'Carne', P1, 'DIVIDE ( [Valor (M USD)], CALCULATE ( [Valor (M USD)], REMOVEFILTERS ( Destinos[Destino] ) ) )', 'Parte del valor del año que paga el destino.')
 p.m('Índice de concentración', 'Carne', '#,0', 'SUMX ( VALUES ( Destinos[Destino] ), ( [Participación %] * 100 ) ^ 2 )', 'Herfindahl-Hirschman: suma de los cuadrados de las participaciones. 10.000 = un solo comprador.')
+p.m('Color año clave', 'Formato', '', 'IF ( SELECTEDVALUE ( Destinos[Anio] ) IN { 2019, 2025 }, "#BF8A30", "#1E8463" )', 'Dorado para 2019 y 2025, los dos años que se comparan; verde para el resto.')
 p.m('Mayor comprador %', 'Carne', P1, 'MAXX ( VALUES ( Destinos[Destino] ), [Participación %] )')
 p.m('Dos mayores %', 'Carne', P1, 'SUMX ( TOPN ( 2, VALUES ( Destinos[Destino] ), [Valor (M USD)] ), [Participación %] )')
 p.m('China %', 'Carne', P1, 'CALCULATE ( [Participación %], Destinos[Destino] = "China" )')
@@ -41,7 +42,8 @@ p.insight('p1', 960, 88, 296, 616, 'Lo que muestran los datos', ['En 2019 China 
           'En 2025 Estados Unidos pagó el 34,4% y China el 26,3%. Juntos siguen siendo 61%, pero ya no depende todo de uno.'])
 p.titulo('p2', 'La dependencia bajó casi a la mitad desde 2019'); p.subtitulo('p2', 'Fuentes (texto)')
 p.vis('p2', 'hhi', 'clusteredColumnChart', 24, 88, 920, 616, roles={"Category": [FC('Destinos', 'Anio')], "Y": [FM('Índice de concentración')]},
-      title='Índice de concentración de compradores (10.000 = un solo comprador)', sort=(FC('Destinos', 'Anio'), 'Ascending'), z=1)
+      title='Índice de concentración de compradores (10.000 = un solo comprador)', sort=(FC('Destinos', 'Anio'), 'Ascending'), z=1,
+      objects={"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": FM('Color año clave')}}}}}]})
 p.insight('p2', 960, 88, 296, 616, 'Cómo se calcula', ['El índice suma el cuadrado de la participación de cada país. Si un solo país comprara todo, daría 10.000. Si compraran muchos en partes iguales, se acercaría a 0.',
           'Pasó de 3.760 en 2019 a 2.046 en 2025.'])
 p.titulo('p3', '¿Qué pasa si se va el mayor comprador?'); p.subtitulo('p3', 'Fuentes (texto)')

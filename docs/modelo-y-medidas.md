@@ -51,6 +51,15 @@ Herfindahl-Hirschman: suma de los cuadrados de las participaciones. 10.000 = un 
 SUMX ( VALUES ( Destinos[Destino] ), ( [Participación %] * 100 ) ^ 2 )
 ```
 
+**Color año clave**
+
+Dorado para 2019 y 2025, los dos años que se comparan; verde para el resto.
+
+```dax
+Color año clave =
+IF ( SELECTEDVALUE ( Destinos[Anio] ) IN { 2019, 2025 }, "#BF8A30", "#1E8463" )
+```
+
 **Mayor comprador %** · formato `0.0%`
 
 ```dax

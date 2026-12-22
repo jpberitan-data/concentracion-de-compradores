@@ -142,6 +142,11 @@ table Medidas
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Dorado para 2019 y 2025, los dos años que se comparan; verde para el resto.
+	measure 'Color año clave' = IF ( SELECTEDVALUE ( Destinos[Anio] ) IN { 2019, 2025 }, "#BF8A30", "#1E8463" )
+		displayFolder: Formato
+		lineageTag: f76fc6c4-b81d-45d8-bf95-477ca225d7bf
+
 	partition Medidas = calculated
 		mode: import
 		source = ROW ( "x", 0 )
